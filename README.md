@@ -4,7 +4,7 @@ Static site scaffold for https://www.azuredevopspro.com built for GitHub Pages.
 
 ## Features implemented
 - Jekyll-based site with `index`, `about`, `contact` pages.
-- Blog section currently inactive (hidden in navigation), but markdown-based workflow supported.
+- Blog section currently active with markdown-based workflow.
 - Easy blog authoring using `_posts/YYYY-MM-DD-title.md`.
 - Responsive minimal CSS.
 - `404` page and site metadata.
@@ -34,6 +34,7 @@ Static site scaffold for https://www.azuredevopspro.com built for GitHub Pages.
 2. Write content in markdown.
 3. Commit and push.
 
-## Exclude blog from homepage
-- `index.md` currently has a "Blog (Coming Soon)" section.
-- No post loop is rendered until you add `blog.html` or include logic in layout.
+## Blog browsing
+- The blog index is available at `/blog/`.
+- Each post uses the shared post layout and can include `description`, `tags`, `image`, and `image_alt` metadata in front matter.
+- The blog list renders posts from `_posts/` in reverse chronological order.
