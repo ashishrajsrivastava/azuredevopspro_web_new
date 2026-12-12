@@ -4,6 +4,13 @@ description: "Cloud & GenAI Platform Architect. Expert in CAF, WAF, Azure Landin
 baseurl: ""
 url: "https://azuredevopspro.com"
 
+analytics:
+  provider: ""
+  domain: ""
+  measurement_id: ""
+  script_url: ""
+  website_id: ""
+
 # Build settings
 markdown: kramdown
 permalink: /:year/:month/:day/:title/
