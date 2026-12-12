@@ -5,7 +5,7 @@ baseurl: ""
 url: "https://azuredevopspro.com"
 
 analytics:
-  provider: ""
+  provider: "ga4"
   domain: ""
   measurement_id: ""
   script_url: ""
