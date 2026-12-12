@@ -1,0 +1,25 @@
+{% assign analytics_provider = site.analytics.provider | default: "" | downcase %}
+{% if analytics_provider == "plausible" %}
+  {% assign plausible_domain = site.analytics.domain | default: site.url | replace: 'https://', '' | replace: 'http://', '' | replace: 'www.', '' %}
+  {% if plausible_domain != "" %}
+    <script defer data-domain="{{ plausible_domain }}" src="https://plausible.io/js/script.js"></script>
+  {% endif %}
+{% elsif analytics_provider == "ga4" %}
+  {% assign ga4_measurement_id = site.analytics.measurement_id | default: site.analytics.id %}
+  {% if ga4_measurement_id != "" %}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga4_measurement_id }}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '{{ ga4_measurement_id }}', { 'anonymize_ip': true });
+    </script>
+  {% endif %}
+{% elsif analytics_provider == "umami" %}
+  {% assign umami_domain = site.analytics.domain | default: site.url | replace: 'https://', '' | replace: 'http://', '' | replace: 'www.', '' %}
+  {% assign umami_src = site.analytics.script_url | default: "https://umami.is/script.js" %}
+  {% assign umami_id = site.analytics.website_id | default: site.analytics.id %}
+  {% if umami_id != "" %}
+    <script async src="{{ umami_src }}" data-website-id="{{ umami_id }}" data-domains="{{ umami_domain }}"></script>
+  {% endif %}
+{% endif %}

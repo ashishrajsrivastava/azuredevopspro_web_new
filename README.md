@@ -34,6 +34,12 @@ Static site scaffold for https://www.azuredevopspro.com built for GitHub Pages.
 2. Write content in markdown.
 3. Commit and push.
 
+## Blog analytics
+- The site includes an optional analytics include at `_includes/analytics.html`.
+- Configure analytics in `_config.yml` under the `analytics` block.
+- Supported providers: `plausible`, `ga4`, and `umami`.
+- Leave `analytics.provider` empty to disable analytics in local development.
+
 ## Blog browsing
 - The blog index is available at `/blog/`.
 - Each post uses the shared post layout and can include `description`, `tags`, `image`, and `image_alt` metadata in front matter.
