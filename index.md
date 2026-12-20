@@ -23,9 +23,9 @@ description: "Ashish Raj Srivastava — Cloud & GenAI Platform Architect, Micros
         <p class="hero-title">// Cloud &amp; GenAI Platform Architect · Author · Community Builder</p>
 
         <p class="hero-bio">
-          Technologist and storyteller helping engineering teams architect scalable platforms.
-          Expert in <b> Microsoft Cloud Adoption Framework (CAF)</b>, <b> Well-Architected Framework (WAF) </b>, and <b> Azure Landing Zones </b>. 
-          Currently focused on <b> GenAI Infrastructure </b>> and <b> Safe Scale AI Landing Zones</b> .
+          Technologist helping engineering teams architect secure, scalable platforms.
+          Expert in <b>Microsoft Cloud Adoption Framework (CAF)</b>, <b>Well-Architected Framework (WAF)</b>, and <b>Azure Landing Zones</b>.
+          Currently focused on <b>enterprise AI platform architecture</b> across <b>cloud AI</b> and <b>local AI</b>.
         </p>
 
         <div class="hero-badges">
@@ -79,6 +79,7 @@ description: "Ashish Raj Srivastava — Cloud & GenAI Platform Architect, Micros
           </div>
           <div class="terminal-line"><span class="term-out success">✔ MS DevOps Expert</span></div>
           <div class="terminal-line"><span class="term-out success">✔ Microsoft Certified Trainer</span></div>
+          <div class="terminal-line"><span class="term-out success">✔ Azure AI Apps and Agents Developer Associate (AI-103)</span></div>
           <div class="terminal-line" style="margin-top:0.4rem">
             <span class="term-prompt">❯</span>
             <span class="term-out"><span class="term-cursor"></span></span>
