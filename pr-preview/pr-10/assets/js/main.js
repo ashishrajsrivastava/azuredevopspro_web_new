@@ -151,7 +151,7 @@ const BOOKS = [
   {
     title: 'Demystifying Azure DevOps Services',
     author: 'Ashish Raj',
-    image: '/assets/images/books/demystifying-azure-devops-services.jpg',
+    image: `${window.SITE_BASEURL || ''}/assets/images/books/demystifying-azure-devops-services.jpg`,
     link: 'https://amzn.in/d/0f3gyZDO',
     platform: 'Amazon',
     badge: 'badge-orange',
