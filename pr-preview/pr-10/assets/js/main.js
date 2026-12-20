@@ -149,13 +149,13 @@ function renderVideoGallery(videos) {
    ============================================================ */
 const BOOKS = [
   {
-    title: 'Azure DevOps and GitHub',
-    author: 'Ashish Raj Srivastava',
-    image: 'https://m.media-amazon.com/images/W/MEDIAX_792452-T1/images/I/41hCxMl8QAL._SY462_.jpg',
-    link: 'https://www.amazon.de/dp/B08ZN9VTW3?ref_=cm_sw_r_kb_dp_E8B05FWWR92JNR83CX0H&tag=ashishrajsriv-21&linkCode=kpe',
+    title: 'Demystifying Azure DevOps Services',
+    author: 'Ashish Raj',
+    image: '/assets/images/books/demystifying-azure-devops-services.jpg',
+    link: 'https://amzn.in/d/0f3gyZDO',
     platform: 'Amazon',
     badge: 'badge-orange',
-    description: 'Master Azure DevOps and GitHub for enterprise CI/CD pipelines, branching strategies, and collaborative workflows.'
+    description: 'A practical guide to architecting, deploying, and administering DevOps with Microsoft Azure DevOps Services.'
   },
   {
     title: 'DevOps in Azure',
