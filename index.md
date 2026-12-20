@@ -92,6 +92,55 @@ description: "Ashish Raj Srivastava — Cloud & GenAI Platform Architect, Micros
 </section>
 
 <!-- =========================================================
+     BOOKS
+     ========================================================= -->
+<section class="books-section">
+  <div class="container">
+    <p class="section-label">Publications</p>
+    <p class="section-title">My Books</p>
+    <p class="section-subtitle">Deep-dive guides on Azure DevOps and cloud-native engineering.</p>
+
+    <div class="books-grid" id="books-gallery" style="margin-top:2rem;">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     YOUTUBE VIDEOS
+     ========================================================= -->
+<section class="yt-section">
+  <div class="container">
+    <div class="yt-section-header">
+      <div>
+        <p class="section-label">YouTube</p>
+        <p class="section-title">Latest Videos</p>
+      </div>
+      <a href="https://youtube.com/@azuredevopspro" class="btn btn-outline" target="_blank" rel="noopener" id="yt-subscribe-btn">
+        <i class="fa-brands fa-youtube" style="color:var(--yt-red)"></i> Subscribe
+      </a>
+    </div>
+
+    <!-- Channel strip -->
+    <div class="yt-channel-strip" id="yt-channel-strip">
+      <div class="skeleton" style="width:56px;height:56px;border-radius:50%;flex-shrink:0;"></div>
+      <div style="flex:1;">
+        <div class="skeleton" style="height:16px;width:160px;margin-bottom:8px;"></div>
+        <div class="skeleton" style="height:12px;width:240px;"></div>
+      </div>
+    </div>
+
+    <!-- Video grid -->
+    <div class="videos-grid" id="video-gallery">
+      <!-- Skeleton placeholders -->
+      <div class="video-card"><div class="skeleton" style="aspect-ratio:16/9;"></div><div style="padding:1rem;"><div class="skeleton" style="height:14px;margin-bottom:8px;"></div><div class="skeleton" style="height:14px;width:70%;"></div></div></div>
+      <div class="video-card"><div class="skeleton" style="aspect-ratio:16/9;"></div><div style="padding:1rem;"><div class="skeleton" style="height:14px;margin-bottom:8px;"></div><div class="skeleton" style="height:14px;width:70%;"></div></div></div>
+      <div class="video-card"><div class="skeleton" style="aspect-ratio:16/9;"></div><div style="padding:1rem;"><div class="skeleton" style="height:14px;margin-bottom:8px;"></div><div class="skeleton" style="height:14px;width:70%;"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
      TELEGRAM COMMUNITY
      ========================================================= -->
 <section class="telegram-section">
@@ -146,86 +195,6 @@ description: "Ashish Raj Srivastava — Cloud & GenAI Platform Architect, Micros
           <div class="chat-send-btn"><i class="fa-solid fa-paper-plane"></i></div>
         </a>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- =========================================================
-     COMMUNITY HEROES
-     ========================================================= -->
-<section class="heroes-section">
-  <div class="container">
-    <p class="section-label">Recognition</p>
-    <p class="section-title">Community Heroes</p>
-    <p class="section-subtitle">Meet the amazing professionals helping our community grow and thrive through knowledge sharing.</p>
-
-    <div class="heroes-grid">
-      {% for hero in site.data.heroes %}
-        <a href="{{ hero.linkedin }}" class="hero-profile-card" target="_blank" rel="noopener">
-          <div class="hero-profile-header">
-            <div class="hero-avatar-wrap">
-              <img src="{{ hero.image }}" alt="{{ hero.name }}" class="hero-avatar" loading="lazy" />
-              <div class="hero-li-badge"><i class="fa-brands fa-linkedin-in"></i></div>
-            </div>
-            <div class="hero-info">
-              <span class="hero-name-label">{{ hero.name }}</span>
-              <span class="hero-title-label">{{ hero.title }}</span>
-            </div>
-          </div>
-          <div class="hero-view-profile">
-            View LinkedIn Profile <i class="fa-solid fa-arrow-right"></i>
-          </div>
-        </a>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<!-- =========================================================
-     YOUTUBE VIDEOS
-     ========================================================= -->
-<section class="yt-section">
-  <div class="container">
-    <div class="yt-section-header">
-      <div>
-        <p class="section-label">YouTube</p>
-        <p class="section-title">Latest Videos</p>
-      </div>
-      <a href="https://youtube.com/@azuredevopspro" class="btn btn-outline" target="_blank" rel="noopener" id="yt-subscribe-btn">
-        <i class="fa-brands fa-youtube" style="color:var(--yt-red)"></i> Subscribe
-      </a>
-    </div>
-
-    <!-- Channel strip -->
-    <div class="yt-channel-strip" id="yt-channel-strip">
-      <div class="skeleton" style="width:56px;height:56px;border-radius:50%;flex-shrink:0;"></div>
-      <div style="flex:1;">
-        <div class="skeleton" style="height:16px;width:160px;margin-bottom:8px;"></div>
-        <div class="skeleton" style="height:12px;width:240px;"></div>
-      </div>
-    </div>
-
-    <!-- Video grid -->
-    <div class="videos-grid" id="video-gallery">
-      <!-- Skeleton placeholders -->
-      <div class="video-card"><div class="skeleton" style="aspect-ratio:16/9;"></div><div style="padding:1rem;"><div class="skeleton" style="height:14px;margin-bottom:8px;"></div><div class="skeleton" style="height:14px;width:70%;"></div></div></div>
-      <div class="video-card"><div class="skeleton" style="aspect-ratio:16/9;"></div><div style="padding:1rem;"><div class="skeleton" style="height:14px;margin-bottom:8px;"></div><div class="skeleton" style="height:14px;width:70%;"></div></div></div>
-      <div class="video-card"><div class="skeleton" style="aspect-ratio:16/9;"></div><div style="padding:1rem;"><div class="skeleton" style="height:14px;margin-bottom:8px;"></div><div class="skeleton" style="height:14px;width:70%;"></div></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- =========================================================
-     BOOKS
-     ========================================================= -->
-<section class="books-section">
-  <div class="container">
-    <p class="section-label">Publications</p>
-    <p class="section-title">My Books</p>
-    <p class="section-subtitle">Deep-dive guides on Azure DevOps and cloud-native engineering.</p>
-
-    <div class="books-grid" id="books-gallery" style="margin-top:2rem;">
-      <!-- Populated by JS -->
     </div>
   </div>
 </section>
