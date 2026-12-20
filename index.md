@@ -6,6 +6,7 @@ description: "Ashish Raj Srivastava — Cloud & GenAI Platform Architect, Micros
 
 <script>
   window.YOUTUBE_DATA = {{ site.data.youtube | jsonify }};
+  window.SITE_BASEURL = {{ site.baseurl | default: '' | jsonify }};
 </script>
 
 <!-- =========================================================
