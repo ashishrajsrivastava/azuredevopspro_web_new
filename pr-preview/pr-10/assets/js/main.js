@@ -156,15 +156,6 @@ const BOOKS = [
     platform: 'Amazon',
     badge: 'badge-orange',
     description: 'A practical guide to architecting, deploying, and administering DevOps with Microsoft Azure DevOps Services.'
-  },
-  {
-    title: 'DevOps in Azure',
-    author: 'Ashish Raj Srivastava',
-    image: 'https://d2sofvawe08yqg.cloudfront.net/devopsinazure/s_hero?1618492615',
-    link: 'https://leanpub.com/devopsinazure',
-    platform: 'Leanpub',
-    badge: 'badge-blue',
-    description: 'Comprehensive guide to implementing DevOps practices in Microsoft Azure cloud — from IaC to observability.'
   }
 ];
 
