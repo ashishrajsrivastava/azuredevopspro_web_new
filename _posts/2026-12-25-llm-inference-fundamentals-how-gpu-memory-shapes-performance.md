@@ -16,8 +16,6 @@ For a typical discrete-GPU deployment, think of three tiers: host CPU DRAM, GPU 
 
 ![Original diagram of host DRAM, GPU device memory, on-chip working storage and GPU compute]({{ '/assets/images/posts/llm-inference-memory-hierarchy.svg' | relative_url }})
 
-*The diagram separates startup placement from repeated execution. It is an original illustration, not a reproduction of my reference notes.*
-
 ### Host DRAM: large capacity, a slower path to the GPU
 
 Host memory is often the largest pool available. Model checkpoints commonly move from storage into CPU memory before being placed on the GPU.
