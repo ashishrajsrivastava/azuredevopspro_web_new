@@ -54,6 +54,16 @@ Conceptually, execution follows this pattern:
 
 Efficient kernels may fuse operations and avoid writing every intermediate tensor back to VRAM. The general principle remains: **keep reusable state resident and minimize unnecessary memory traffic**.
 
+### NVIDIA example: memory speed across the hierarchy
+
+The note's NVIDIA A100 example gives a practical feel for the gap between these layers:
+
+- **Host machine main memory / CPU DRAM:** about **12 GB/s** transfer path toward the GPU
+- **GPU VRAM / HBM:** about **40 GB** capacity and roughly **1.5 TB/s** bandwidth
+- **GPU SRAM:** about **20 MB** capacity and roughly **19 TB/s** bandwidth
+
+The exact numbers vary by GPU generation and memory technology, but the pattern stays the same: host memory is the slow staging layer, VRAM/HBM is the main device workspace, and SRAM is the tiny high-bandwidth layer directly feeding the compute units.
+
 ## Prefill and decode are different workloads
 
 **Prefill** processes the prompt, largely in parallel across its token positions under causal attention, and builds the initial KV cache. Larger matrix operations can make this phase compute-intensive.
