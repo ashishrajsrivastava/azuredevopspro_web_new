@@ -2,7 +2,7 @@
 layout: post
 title: "LLM Inference Fundamentals: How GPU Memory Shapes Performance"
 description: "Understand host DRAM, GPU VRAM, on-chip storage, prefill, decode and KV cache—and why memory movement shapes LLM inference."
-date: 2026-12-25 15:10:00 +0000
+date: 2026-12-25 15:00:00 +0000
 tags: [llm, inference, gpu, memory, kv-cache, local-ai, ai-platform]
 ---
 
