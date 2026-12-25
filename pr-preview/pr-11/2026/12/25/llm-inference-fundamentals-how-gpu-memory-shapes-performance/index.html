@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Understand host DRAM, GPU VRAM, on-chip storage, prefill, decode and KV cache—and why memory movement shapes LLM inference." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Azure DevOps Pro" />
+    <meta property="og:title" content="LLM Inference Fundamentals: How GPU Memory Shapes Performance" />
+    <meta property="og:description" content="Understand host DRAM, GPU VRAM, on-chip storage, prefill, decode and KV cache—and why memory movement shapes LLM inference." />
+    <meta property="og:url" content="https://azuredevopspro.com/pr-preview/pr-11/2026/12/25/llm-inference-fundamentals-how-gpu-memory-shapes-performance/" />
+    
+    
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LLM Inference Fundamentals: How GPU Memory Shapes Performance" />
+    <meta name="twitter:description" content="Understand host DRAM, GPU VRAM, on-chip storage, prefill, decode and KV cache—and why memory movement shapes LLM inference." />
+    
+    
+    <title>LLM Inference Fundamentals: How GPU Memory Shapes Performance | Azure DevOps Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="/pr-preview/pr-11/assets/css/style.css?v=1798211385" />
+    
+
+  
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PBV1FKNN94"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-PBV1FKNN94', { 'anonymize_ip': true });
+    </script>
+  
+
+
+  </head>
+  <body>
+    <!-- Nav -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="site-logo" href="/pr-preview/pr-11/">
+          <span class="logo-bracket">&lt;</span>
+          <span class="logo-text">AzureDevOpsPro</span>
+          <span class="logo-bracket"> /&gt;</span>
+        </a>
+        <nav class="site-nav">
+          <a href="/pr-preview/pr-11/" class="nav-link">Home</a>
+          <a href="/pr-preview/pr-11/blog/" class="nav-link">Blog</a>
+          <a href="http://resume.azuredevopspro.com/" class="nav-link" target="_blank" rel="noopener">Resume <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.75em;opacity:0.7;"></i></a>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme" title="Toggle dark/light mode">
+            <i class="fa-solid fa-moon" id="theme-icon"></i>
+          </button>
+        </nav>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+      <!-- Mobile menu -->
+      <div class="mobile-nav" id="mobile-nav">
+        <a href="/pr-preview/pr-11/" class="nav-link">Home</a>
+        <a href="/pr-preview/pr-11/blog/" class="nav-link">Blog</a>
+        <a href="http://resume.azuredevopspro.com/" class="nav-link" target="_blank" rel="noopener">Resume</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="container post-page">
+  <article>
+    <h1>LLM Inference Fundamentals: How GPU Memory Shapes Performance</h1>
+    <p class="post-meta">December 25, 2026 &middot; </p>
+    <p>LLM inference starts with a practical constraint: <strong>the GPU can only compute as fast as the required data can reach its compute units</strong>.</p>
+
+<p>Model quality matters, but so do memory capacity, bandwidth and data placement. To understand token generation, start with the memory hierarchy.</p>
+
+<h2 id="gpu-memory-architecture-three-different-jobs">GPU memory architecture: three different jobs</h2>
+
+<p>For a typical discrete-GPU deployment, think of three tiers: host CPU DRAM, GPU device memory, and on-chip working storage. This is a simplified model: actual GPUs also have multiple cache levels, and unified-memory systems have a different physical layout.</p>
+
+<p><img src="/pr-preview/pr-11/assets/images/posts/llm-inference-memory-hierarchy.svg" alt="Original diagram of host DRAM, GPU device memory, on-chip working storage and GPU compute" /></p>
+
+<p><em>The diagram separates startup placement from repeated execution. It is an original illustration, not a reproduction of my reference notes.</em></p>
+
+<h3 id="host-dram-large-capacity-a-slower-path-to-the-gpu">Host DRAM: large capacity, a slower path to the GPU</h3>
+
+<p>Host memory is often the largest pool available. Model checkpoints commonly move from storage into CPU memory before being placed on the GPU.</p>
+
+<p>The important distinction is not simply that DRAM is slow: <strong>moving data between host memory and a discrete GPU crosses an interconnect</strong>, commonly PCIe. That path usually provides less bandwidth than the GPU’s local device memory.</p>
+
+<p>When a model fits in GPU memory, loading its weights is typically a startup task. Those weights remain resident and serve many requests. But “loaded once” is not universal: model swapping, layer streaming and CPU offloading can introduce repeated transfers during inference.</p>
+
+<h3 id="vram-the-main-inference-working-set">VRAM: the main inference working set</h3>
+
+<p>GPU device memory—commonly called VRAM—holds the resident model weights, retained KV cache, activations and runtime buffers. Accelerators may use HBM; other GPUs use GDDR. VRAM and HBM are therefore not interchangeable terms.</p>
+
+<p>This pool is much larger than on-chip storage and offers high bandwidth to the GPU. Its capacity determines whether the model <strong>and its workload</strong> fit. Weights alone are not the complete memory requirement.</p>
+
+<p>Host DRAM is often larger than one GPU’s VRAM, but this is a deployment-dependent relationship, not a hardware law.</p>
+
+<h3 id="on-chip-storage-small-fast-and-temporary">On-chip storage: small, fast and temporary</h3>
+
+<p>Registers, shared memory and caches provide fast storage close to the GPU’s compute units. Kernels use these resources for small weight tiles, chunks of attention data, intermediate values and partial accumulations.</p>
+
+<p>The entire model and full KV cache do not normally live here. Instead, the GPU repeatedly brings active portions of data closer to computation.</p>
+
+<p>These temporary buffers are reused when their work completes; cache lines may be retained or evicted by hardware. <strong>It is not that every chunk is discarded after the GPU makes a decision.</strong> Important results are preserved where needed, while the persistent weights and retained KV state remain available for later steps.</p>
+
+<h2 id="how-transformer-layers-use-this-hierarchy">How transformer layers use this hierarchy</h2>
+
+<p>Each transformer layer transforms a hidden state through attention and feed-forward operations, alongside normalization and residual connections.</p>
+
+<p>Conceptually, execution follows this pattern:</p>
+
+<ol>
+  <li>Read the current hidden state and required weights from device memory.</li>
+  <li>Bring active tiles into registers, shared memory or caches.</li>
+  <li>Compute attention and feed-forward operations.</li>
+  <li>Preserve outputs for the next operation or layer.</li>
+  <li>Reuse temporary storage for the next tile.</li>
+</ol>
+
+<p>Efficient kernels may fuse operations and avoid writing every intermediate tensor back to VRAM. The general principle remains: <strong>keep reusable state resident and minimize unnecessary memory traffic</strong>.</p>
+
+<h2 id="prefill-and-decode-are-different-workloads">Prefill and decode are different workloads</h2>
+
+<p><strong>Prefill</strong> processes the prompt, largely in parallel across its token positions under causal attention, and builds the initial KV cache. Larger matrix operations can make this phase compute-intensive.</p>
+
+<p><strong>Decode</strong> generates subsequent tokens autoregressively. Each step processes the newest position through the model’s layers while reusing cached history. It is not a complete recomputation of every previous position.</p>
+
+<p>At small batch sizes, decode is often memory-bandwidth-bound: the GPU spends substantial time reading weights and attention history. Larger batches can reuse weight reads across requests, although they also increase memory demand and can change latency.</p>
+
+<p>The one-token-per-step description is the basic model; speculative decoding can propose and verify multiple tokens together.</p>
+
+<h2 id="what-the-kv-cache-actually-stores">What the KV cache actually stores</h2>
+
+<p>Attention produces queries, keys and values. The KV cache retains <strong>keys and values</strong>, normally per attention layer, for the context being kept. Queries are generally temporary.</p>
+
+<p>During decode, the current query attends to permitted cached keys and values, including the current position. New K/V entries are added as the position is processed—not after final token selection as a separate global step.</p>
+
+<p>The cache avoids recomputing the prefix’s K/V representations. It does <strong>not</strong> eliminate the work of reading attention history.</p>
+
+<p>For standard full-context attention, cache demand grows with retained tokens and active sequences. Sliding-window attention, prefix sharing, cache quantization and paging can change the practical footprint.</p>
+
+<h2 id="why-a-model-that-fits-can-still-run-out-of-memory">Why a model that fits can still run out of memory</h2>
+
+<p>A useful capacity model is:</p>
+
+<p><strong>Device memory required = weights + KV cache + activations + runtime/workspace overhead.</strong></p>
+
+<p>Weight precision changes the fixed footprint. Context length and concurrency change the cache footprint. Quantizing weights does not automatically quantize the KV cache.</p>
+
+<p>For conventional attention, a simplified cache-sizing formula is:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>KV bytes = 2 × layers × retained tokens × KV heads
+           × head dimension × bytes per element × active sequences
+</code></pre></div></div>
+
+<p>The factor of two accounts for keys and values. Actual allocation also depends on the serving engine, fragmentation and parallelism strategy.</p>
+
+<p>This is why choosing hardware based only on a model’s parameter count is insufficient. A short single-user prompt and a long-context multi-user service are different capacity problems.</p>
+
+<h2 id="what-this-means-for-an-inference-platform">What this means for an inference platform</h2>
+
+<p>Monitor both capacity and behavior:</p>
+
+<ul>
+  <li>GPU memory usage and KV-cache occupancy</li>
+  <li>Time to first token and inter-token latency</li>
+  <li>Throughput, batch size and queue depth</li>
+  <li>Offloading, evictions and out-of-memory failures</li>
+</ul>
+
+<p>Load-test realistic context lengths and concurrency, not just a single short prompt. Define limits for retained context and active requests before saturation occurs.</p>
+
+<p>Plan recovery as well: admission control, bounded queues and smaller approved models can help during capacity pressure. Cloud fallback should only be used when data policy allows it; otherwise fail clearly rather than silently moving sensitive data elsewhere.</p>
+
+<h2 id="final-thought">Final thought</h2>
+
+<p>LLM inference is not simply “load a model and generate tokens.” It is a pipeline of data movement and computation.</p>
+
+<p><strong>Host DRAM provides staging and optional offload capacity. VRAM holds the main working set. On-chip storage holds the active slices needed for immediate computation.</strong></p>
+
+<p>Understanding those roles helps explain why model size, context length and concurrency affect both performance and hardware requirements—and why memory architecture belongs at the center of an AI platform design.</p>
+
+  </article>
+
+  <div style="margin-top:3rem; padding-top:2rem; border-top:1px solid var(--border-subtle);">
+    <a href="/pr-preview/pr-11/blog/" class="btn btn-outline">
+      <i class="fa-solid fa-arrow-left"></i> Back to Blog
+    </a>
+  </div>
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="logo-bracket">&lt;</span>
+          <span class="logo-text">AzureDevOpsPro</span>
+          <span class="logo-bracket"> /&gt;</span>
+          <p class="footer-tagline"># DevOps is culture, tools are outcome 🚀</p>
+        </div>
+
+        <div class="footer-socials">
+          <a href="https://youtube.com/@azuredevopspro" class="social-btn yt" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
+            <i class="fa-brands fa-youtube"></i>
+          </a>
+          <a href="https://linkedin.com/in/ashishrajsrivastava" class="social-btn li" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="https://t.me/azuredevopspro" class="social-btn tg" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram">
+            <i class="fa-brands fa-telegram"></i>
+          </a>
+          <a href="https://github.com/ashishrajsrivastava" class="social-btn gh" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+        </div>
+
+        <p class="footer-copy">© 2026 Azure DevOps Pro &middot; <a href="mailto:contact@azuredevopspro.com">contact@azuredevopspro.com</a></p>
+      </div>
+    </footer>
+
+    <script src="/pr-preview/pr-11/assets/js/main.js?v=1798211385"></script>
+  </body>
+</html>
