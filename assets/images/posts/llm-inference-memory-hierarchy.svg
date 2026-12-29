@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="880" viewBox="0 0 1200 880" role="img" aria-labelledby="title desc">
+<title id="title">LLM inference: from memory to computation</title><desc id="desc">Host DRAM stages model weights. GPU device memory retains weights and KV cache. On-chip registers and shared memory hold temporary tiles for GPU computation. Results return to device memory; persistent state is not discarded after each token.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10" fill="#60a5fa"/></marker></defs>
+<rect width="1200" height="880" fill="#0b1020"/>
+<g font-family="Arial, sans-serif" fill="#e5eefc">
+<text x="60" y="65" font-size="32" font-weight="700">LLM inference: memory feeds computation</text>
+<text x="60" y="100" font-size="19" fill="#a8bdd7">Illustrative discrete-GPU hierarchy • not to scale</text>
+<rect x="60" y="145" width="1080" height="135" rx="16" fill="#102a2a" stroke="#34d399" stroke-width="2"/>
+<text x="90" y="185" font-size="26" font-weight="700">Host CPU DRAM</text><text x="90" y="220" font-size="20">Checkpoint staging / optional offloaded state</text><text x="90" y="252" font-size="18" fill="#a8bdd7">Often the largest pool; GPU transfers depend on the host interconnect</text>
+<path d="M600 285 V335" stroke="#60a5fa" stroke-width="3" marker-end="url(#arrow)"/><text x="630" y="315" font-size="18" fill="#a8bdd7">Startup copy — repeated if offloading</text>
+<rect x="60" y="345" width="1080" height="155" rx="16" fill="#282319" stroke="#fbbf24" stroke-width="2"/>
+<text x="90" y="385" font-size="26" font-weight="700">GPU device memory: VRAM (HBM or GDDR)</text><text x="90" y="425" font-size="20">Resident weights + retained KV cache + activations / runtime buffers</text><text x="90" y="465" font-size="18" fill="#a8bdd7">Capacity limits model size, context length and concurrent requests</text>
+<path d="M430 505 V555" stroke="#60a5fa" stroke-width="3" marker-end="url(#arrow)"/><text x="460" y="535" font-size="18" fill="#a8bdd7">Repeated tile loads during execution</text>
+<rect x="60" y="565" width="710" height="160" rx="16" fill="#251c32" stroke="#a78bfa" stroke-width="2"/>
+<text x="90" y="605" font-size="26" font-weight="700">On-chip working storage</text><text x="90" y="643" font-size="20">Registers • shared memory • caches</text><text x="90" y="682" font-size="18" fill="#a8bdd7">Active weight / KV tiles and partial results</text><text x="90" y="709" font-size="18" fill="#a8bdd7">Very small, very fast; buffers reused / cache lines evicted</text>
+<path d="M775 645 H825" stroke="#60a5fa" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="840" y="565" width="300" height="160" rx="16" fill="#10263c" stroke="#60a5fa" stroke-width="2"/>
+<text x="865" y="607" font-size="25" font-weight="700">GPU compute</text><text x="865" y="647" font-size="19">Attention + matrix math</text><text x="865" y="682" font-size="18" fill="#a8bdd7">Outputs stored for reuse</text>
+<path d="M990 560 V510" stroke="#60a5fa" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="60" y="790" font-size="21" font-weight="700">Persistent state stays. Temporary tiles are reused.</text>
+<text x="60" y="828" font-size="18" fill="#a8bdd7">Weights survive across requests; KV state survives across decode steps while the context is retained.</text>
+<text x="60" y="858" font-size="17" fill="#a8bdd7">Unified-memory systems have a different physical layout; this is a conceptual teaching diagram.</text>
+</g></svg>
