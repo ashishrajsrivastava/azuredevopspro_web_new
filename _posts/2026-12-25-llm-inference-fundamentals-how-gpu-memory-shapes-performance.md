@@ -56,7 +56,7 @@ Efficient kernels may fuse operations and avoid writing every intermediate tenso
 
 ### NVIDIA example: memory speed across the hierarchy
 
-The note's NVIDIA A100 example gives a practical feel for the gap between these layers:
+For example, an NVIDIA A100-style hierarchy gives a practical feel for the gap between these layers:
 
 - **Host machine main memory / CPU DRAM:** about **12 GB/s** transfer path toward the GPU
 - **GPU VRAM / HBM:** about **40 GB** capacity and roughly **1.5 TB/s** bandwidth

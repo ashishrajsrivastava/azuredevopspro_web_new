@@ -64,6 +64,6 @@ jobs:
           source-dir: ./_site/
           preview-branch: gh-pages
           umbrella-dir: pr-preview
-          pages-base-url: https://azuredevopspro.com
+          pages-base-url: azuredevopspro.com
           wait-for-pages-deployment: true
           qr-code: false
